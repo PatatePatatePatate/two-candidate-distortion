@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=2.6cm,vmargin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\tp}{\mathrm{top}}
+\newcommand{\cost}{\mathrm{cost}}
+\title{Lower bounds for the metric distortion of short lotteries}
+\author{Gueorgui Maissouradze}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent A voting rule sees only the voters' rankings and outputs a lottery over few candidates. I show that no rule whose lotteries have at most two candidates, with any probabilities, has metric distortion below $2.5935$; the lower bound stated in earlier papers is $7/3$, and $5/2$ follows by combining two published results. If the lottery is uniform on a list of $K$ candidates, repetitions allowed, the lower bounds are $2.6710$ for $K=2$, $2.5040$ for $K=3$ and $2.3933$ for $K=4$ (the last two by a finite computation in exact arithmetic), and there is a formula for every $K$ that gives $8/3$ for $K=2$. All are lower bounds only; I have no matching upper bound.
+\end{abstract}
+
+\section{Introduction}
+
+An election has a finite set of voters $V$ and a finite set of candidates $C$, and every voter ranks all candidates. A \emph{consistent metric} is a pseudometric $d$ on $V\cup C$ such that $d(v,c)\le d(v,c')$ whenever $v$ ranks $c$ above $c'$. Write $\cost(c)$ for the average of $d(v,c)$ over the voters. The \emph{distortion} of a lottery on a given election is the supremum, over consistent metrics with $\min_c\cost(c)>0$, of its expected cost divided by $\min_c\cost(c)$. The distortion of a rule is the supremum over elections. Deterministic rules can guarantee $3$ and no less \cite{ABEPS,GHS}. For lotteries without restriction the best constant is between $2.1126$ \cite{CR} and $2.1248$ \cite{CFHRWY}.
+
+Seddighin and Seddighin \cite{SS} proved that lotteries on at most two candidates can guarantee $3-\varepsilon^*$ for a very small explicit $\varepsilon^*>0$. The lower bound stated so far is $7/3$ \cite{CGRW,JP,SS}; it combines a metric (see Peters \cite{P}) with the fact that some elections have no $\alpha$-undominated pair for $\alpha<2/3$. They ask for the smallest distortion that such lotteries can guarantee. Combining \cite{P} with a recent result of Lin, Qin, Wang and Xia \cite{LQWX} already gives $5/2$; see Section~\ref{all}. The main result here is a larger lower bound.
+
+\begin{theorem}\label{main}
+Let $x_0=0.28375865\ldots$ be the root of $23x^3-52x^2+27x-4$ in $(0.28,0.29)$ and let
+\[D^*=3-2x_0(1-x_0)=2.59352064\ldots\]
+For every $\varepsilon>0$ there is an election in which every lottery on at most two candidates, with any probabilities, has distortion at least $D^*-\varepsilon$.
+\end{theorem}
+
+Section~\ref{uniform} treats uniform lotteries on lists of $K$ candidates, the model of Cai, Gao, Ramakrishnan and Wang \cite{CGRW} and of Jia and Peng \cite{JP}. Table~\ref{tab} compares the bounds with earlier ones.
+
+\section{Proof of Theorem \ref{main}}
+
+The metrics are a variant of the $(0,1,2,3)$-metrics of Charikar and Ramakrishnan \cite{CR}.
+
+\begin{lemma}\label{met}
+Let $Z$ be a nonempty set of candidates, and let $s<1$ be the fraction of voters who rank all of $Z$ above all other candidates (they have $Z$ \emph{on top}). Define
+\begin{align*}
+&\text{if $v$ has $Z$ on top:}& d(v,c)&=0\ \text{ for } c\in Z,& d(v,c)&=2\ \text{ for } c\notin Z;\\
+&\text{if not:}& d(v,c)&=3\ \text{ for $c$ ranked below all of $Z$},& d(v,c)&=1\ \text{ for the other $c$.}
+\end{align*}
+Then $d$ extends to a consistent metric. For $z\in Z$ and any candidate $c$, let $q_c$ be the fraction of voters who rank $c$ below all of $Z$. Then $\cost(c)/\cost(z)=1+2q_c/(1-s)$.
+\end{lemma}
+\begin{proof}
+Consistency is clear: if $v$ has $Z$ on top, then $Z$ is the start of the ranking, and otherwise the candidates ranked below all of $Z$ form its end. Voter--candidate distances extend to a pseudometric (by shortest paths) as soon as $d(v,c)\le d(v,c')+d(w,c')+d(w,c)$ for all voters $v,w$ and candidates $c,c'$. If $d(v,c)=0$ this is trivial, and if $d(v,c)=1$ then $v$ does not have $Z$ on top, so $d(v,c')\ge1$. Otherwise $c\notin Z$. Then $d(w,c')+d(w,c)\ge2$, because $d(w,c)=2$ if $w$ has $Z$ on top, and both terms are at least $1$ if not. This settles $d(v,c)=2$. It also settles $d(v,c)=3$, since then $d(v,c')\ge1$.
+
+For the costs, $\cost(z)=1-s$. If $c\notin Z$, then $\cost(c)=2s+(1-s)+2(q_c-s)=\cost(z)+2q_c$. If $c\in Z$, then $q_c=0$. Finally, every candidate has positive cost because $s<1$.
+\end{proof}
+
+So a lottery $D$ has distortion at least $1+2\sum_c D(c)\,q_c/(1-s)$ for every choice of $Z$ with $s<1$.
+
+\paragraph{The election.} There are five groups of $L\ge2$ candidates; candidate $(i,j)$ has group $i\in\Z_5$ and place $j\in\Z_L$. For a rational $t\in[0,1]$, the voters are of two types:
+\begin{align*}
+\text{type A (weight $1-t$):}&\quad \text{groups in the order } g,\ g+1,\ g+2,\ g+3,\ g+4;\\
+\text{type B (weight $t$):}&\quad \text{groups in the order } g,\ g+3,\ g+1,\ g+4,\ g+2.
+\end{align*}
+Inside every group the order of the places is $u,u+1,\dots,u-1$. In each type all $5L$ pairs $(g,u)\in\Z_5\times\Z_L$ have the same weight. As $t$ is rational, this is an election with finitely many voters. It has three properties.
+\begin{enumerate}
+\item[(i)] Let $x=(1+t)/5$. Group $i+1$ is above group $i$ for a fraction $x$ of the voters, and group $i+2$ is above group $i$ for a fraction $2x$. Indeed, for $+1$ the fractions are $1/5$ in type A and $2/5$ in type B, and for $+2$ they are $2/5$ and $4/5$.
+\item[(ii)] The \emph{predecessor} $(i,j-1)$ of $(i,j)$ is above $(i,j)$ for a fraction $1-1/L$ of the voters.
+\item[(iii)] Every group is on top for $1/5$ of the voters.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Take $x$ close to $x_0$; in particular $x<1/3$. Let the lottery choose $a$ with probability $p$ and $b$ with probability $1-p$, where $a=b$ is allowed. By symmetry $a$ is in group $0$. If $b$ is in group $3$ or $4$, exchange $a$ and $b$ and renumber the groups. So $b$ is in group $0$, $1$ or $2$.
+
+\emph{Same group.} Take $Z$ to be group $4$. Then $q_a=q_b=1-x$ and $s=1/5$, and the distortion is at least $1+\frac52(1-x)$, which is $2.79\ldots$ at $x_0$.
+
+\emph{Group $1$.} If $Z$ is the predecessor of $a$, then $q_a=1-1/L$ and $q_b=1-x$. If $Z$ is the predecessor of $b$, then $q_a=x$ and $q_b=1-1/L$. In both cases $1/(1-s)\ge1$, so the distortion is at least
+\[1+2\bigl(p+(1-p)(1-x)\bigr)-\tfrac2L\qquad\text{and}\qquad 1+2\bigl(px+(1-p)\bigr)-\tfrac2L.\]
+The average of these two with weights $1-x$ and $x$ does not depend on $p$: it is $3-2x(1-x)-2/L$. The larger one is at least that.
+
+\emph{Group $2$.} If $Z$ is the predecessor of $b$, then $q_a=2x$ and $q_b=1-1/L$. If $Z$ is group $4$, then $q_a=1-x$, $q_b=2x$ and $s=1/5$. The distortion is at least
+\[f(p)-\tfrac2L,\quad f(p)=3-2p(1-2x),\qquad\text{and}\qquad h(p)=1+5x+\tfrac52\,p\,(1-3x).\]
+Here $f$ decreases and $h$ increases in $p$. Let $p_0=x(1-x)/(1-2x)$, so that $f(p_0)=3-2x(1-x)$. A direct computation gives
+\[2(1-2x)\bigl(h(p_0)-f(p_0)\bigr)=23x^3-52x^2+27x-4,\]
+which is $0$ at $x=x_0$. There $p_0=0.469\ldots$, and for every $p$ either $f(p)\ge D^*$ or $h(p)\ge D^*$.
+
+All these bounds are continuous in $x$, uniformly in $p$. So it is enough to choose a rational $t$ close to $5x_0-1=0.41879\ldots$ and then $L$ large.
+\end{proof}
+
+\paragraph{Finite examples.} For $t=5/12$ metrics of this kind, with $Z$ a predecessor or a whole group and computed exactly, give at least $713/283=2.5194\ldots$ with $L=5$ (25 candidates, 300 voters) and at least $87854/34029=2.5817\ldots$ with $L=40$ (200 candidates, 2400 voters).
+
+A smaller example gives $5/2$. Take three groups of three candidates and nine voters, one for each $(g,u)$, who rank the groups $g,g+1,g+2$ and use the inner order $u,u+1,u+2$. For $a,b$ in the same group, let $Z$ be the preceding group. This gives $1+2\cdot\frac23/\frac23=3$. Otherwise name them so that $b$ is in the group after that of $a$, and let $Z$ be the predecessor of $a$. Then $q_a=q_b=2/3$ and $s=1/9$, and the bound is $1+2\cdot\frac23/\frac89=5/2$ for every $p$.
+
+\section{Uniform lotteries on a list of \texorpdfstring{$K$}{K} candidates}\label{uniform}
+
+A \emph{$K$-list} is a multiset of $K$ candidates, one of which is drawn uniformly.
+
+\subsection{A bound for all lotteries on at most \texorpdfstring{$K$}{K} candidates}\label{all}
+
+The next statement is included for comparison. For uniform and other lotteries alike, the limit $2+1/K$ follows from two published results, although I have not seen it stated. Lin et al.\ \cite[Corollary 1.3]{LQWX} show that for $\alpha>\frac{K-1}{2K}$ some election has, for every set $S$ of $K$ candidates, a candidate $o\notin S$ that beats each member of $S$ with more than a fraction $1-\alpha$ of the voters. The metric in Peters \cite[Theorem 6]{P} then gives distortion at least $3-2\alpha$. For $K=2$ this is already $5/2$.
+
+\begin{proposition}\label{cycle}
+Let $m\ge2$ candidates be ranked by $m$ voters, one for each cyclic shift of $1,2,\dots,m$. A lottery with probabilities $p_i$ has distortion at least $2+q-\frac{1-q}{m-1}$, where $q=\sum p_i^2$. If at most $K$ candidates are used, this is at least $2+\frac1K-\frac{1}{m-1}$.
+\end{proposition}
+\begin{proof}
+Let $Z$ be the predecessor of $i$, so $s=1/m$, and average the sums $\sum_c p_cq_c$ over $i$ with weights $p_i$. The predecessor of $i$ is above $i$ for a fraction $1-1/m$. If $j=i+e$ with $1\le e\le m-1$, the predecessor of $i$ is above $j$ for a fraction $1-(e+1)/m$, and the predecessor of $j$ is above $i$ for a fraction $1-(m-e+1)/m$. These two add up to $1-2/m$. So the average is $q(1-1/m)+\frac12(1-q)(1-2/m)$. Divide by $1-1/m$, double, and add $1$. Finally $q\ge1/K$.
+\end{proof}
+
+\subsection{Blown-up elections}
+
+Let $G$ groups be ranked by weighted voters of total weight $1$. For a set $I$ of groups and a group $h\notin I$, let $q(I,h)$ be the weight of the voters who rank all of $I$ above $h$, and $\tp(I)$ the weight of those who have $I$ on top. Write $q(g,h)$ for $q(\{g\},h)$. The \emph{blow-up} replaces every group by $L\ge2$ candidates and every voter by $L$ voters, with the same inner order $u,u+1,\dots,u-1$ in all groups, one for each $u\in\Z_L$.
+
+\begin{lemma}\label{blow}
+Let a $K$-list in the blow-up have $k_g$ members in group $g$. Its uniform lottery has distortion at least $1+\frac2KS_g-\frac2L$ for every $g$ with $k_g\ge1$, and at least $1+\frac2KS_I$ for every nonempty set $I$ of groups with $\tp(I)<1$, where
+\[S_g=\frac{k_g+1}2+\sum_{h\ne g}k_h\,q(g,h),\qquad S_I=\frac{1}{1-\tp(I)}\sum_{h\notin I}k_h\,q(I,h).\]
+\end{lemma}
+\begin{proof}
+The second bound is Lemma~\ref{met} with $Z$ the union of the groups in $I$. For the first, let $Z$ be the predecessor of a list member in group $g$, and average over the $k=k_g$ members. Members in a group $h\neq g$ contribute exactly $k_hq(g,h)$. Inside group $g$, a member and its own predecessor give $1-\frac1L$. Two different entries of the list give at least $1-\frac2L$ in total for the two orders: this is the computation in Proposition~\ref{cycle} if the candidates differ, and the total is $2-\frac2L$ if they are equal. So the average is at least
+\[\frac1k\Bigl(k\bigl(1-\tfrac1L\bigr)+\tfrac{k(k-1)}2\bigl(1-\tfrac2L\bigr)\Bigr)=\frac{k+1}2-\frac kL .\]
+Dividing by $1-s\le1$ does not decrease the bound, and $\frac2K\cdot\frac kL\le\frac2L$.
+\end{proof}
+
+So for each election it is enough to look at the finitely many vectors $(k_g)$ with sum $K$. Call the minimum, over these vectors, of the largest $1+\frac2KS$ the \emph{limit value} of the election. Rules with $K$-lists cannot guarantee less than the limit value.
+
+\begin{theorem}\label{general}
+No rule that outputs uniform lotteries on $K$-lists has distortion below
+\[2+\frac{3K+2}{2K(K+1)}\ \ (K\text{ even}),\qquad 2+\frac{3K+1}{2K(K+1)}\ \ (K\text{ odd}).\]
+For $K=2$ this is $8/3$. The elections in the proof can give more than the formula, for example $5/2$ for $K=3$ (see below).
+\end{theorem}
+\begin{proof}
+Take $G=K+1$ groups and $G$ voters with the orders $g,g+1,\dots,g-1$. Then $q(g,g+j)=1-j/G$ for $1\le j\le K$, and $\tp(\{g\})=1/G$. For a given list put $T_g=k_g+\sum_{h\ne g}k_hq(g,h)$. Every member contributes $1-j/G$ with $j$ running over $0,\dots,K$ as $g$ varies, so the mean of the $T_g$ is $\mu=\frac{K(K+2)}{2(K+1)}$. Going from $g$ to $g+1$, a member outside group $g$ gains $1/G$ and a member in group $g$ loses $K/G$. So $T_{g+1}-T_g=\frac KG-k_g$. Put $M_g=\frac12(T_g+T_{g+1})-\mu$. The $M_g$ add up to $0$.
+
+If $k_g\ge1$, then
+\[S_g=T_g-\frac{k_g-1}2=\frac{T_g+T_{g+1}}2-\frac K{2G}+\frac12=\frac{K+1}2+M_g .\]
+If $k_g=0$, then $T_g=\mu+M_g-\frac K{2G}=\frac K2+M_g$ and $S_{\{g\}}=\frac{K+1}KT_g=\frac{K+1}2+\frac{K+1}KM_g$. Since the $M_g$ add up to $0$, $M:=\max_g M_g\ge0$. So some bound in Lemma~\ref{blow} has $S\ge\frac{K+1}2+M$, and the limit value is at least $2+\frac1K+\frac{2M}K$.
+
+It remains to bound $M$. We have $M_{g+1}-M_g=\frac KG-\frac{k_g+k_{g+1}}2$, which is $-\frac1{K+1}$ modulo $\frac12$. If $K$ is even, the $K+1$ numbers $M-M_g\ge0$ are therefore different modulo $\frac12$ and are multiples of $\frac1{2(K+1)}$. Their sum is at least $\sum_{j=0}^{K}\frac{j}{2(K+1)}=\frac K4$. If $K$ is odd, they are multiples of $\frac1{K+1}$ and each residue modulo $\frac12$ occurs twice. Their sum is at least $2\sum_{j=0}^{(K-1)/2}\frac j{K+1}=\frac{K-1}4$. The sum equals $(K+1)M$, so $M\ge\frac K{4(K+1)}$ or $M\ge\frac{K-1}{4(K+1)}$. Insert this in $2+\frac1K+\frac{2M}{K}$.
+\end{proof}
+
+\subsection{Better values for small \texorpdfstring{$K$}{K}}
+
+\begin{proposition}\label{pairs}
+Uniform lotteries on $2$-lists cannot guarantee less than $534207/200000=2.671035$.
+\end{proposition}
+\begin{proof}
+Take four groups and the orders $0123$, $0231$, $1230$, $2301$, $3012$ with weights $116417$, $91225$, $212548$, $250845$, $328965$, divided by $10^6$. The numbers $10^6q(g,h)$ and $10^6\,\tp(\{g\})$ are
+\begin{center}\small
+\begin{tabular}{c|cccc|c}
+$g\backslash h$ & 0&1&2&3& top\\\hline
+0&--&787452&536607&207642&207642\\
+1&212548&--&657930&328965&212548\\
+2&463393&342070&--&671035&250845\\
+3&792358&671035&328965&--&328965
+\end{tabular}
+\end{center}
+For $K=2$ the bound is $1+S$. The ten possible lists, a set that gives a good bound, and the value of $S$ rounded down are as follows; ``$S_g$'' and ``$S_{\{g\}}$'' are those of Lemma~\ref{blow}.
+\begin{center}\small
+\begin{tabular}{cll@{\qquad\quad}cll}
+\toprule
+groups & bound & $S$ & groups & bound & $S$\\\midrule
+0,\,0 & $S_{\{3\}}$ & 2.3615 & 1,\,2 & $S_{\{0\}}$ & 1.671036\\
+0,\,1 & $S_{\{3\}}$ & 2.1807 & 1,\,3 & $S_3$ & 1.671035 (exact)\\
+0,\,2 & $S_{\{3\}}$ & 1.671035 & 2,\,2 & $S_{\{1\}}$ & 1.671035\\
+0,\,3 & $S_3$ & 1.7923 & 2,\,3 & $S_2$ & 1.671035 (exact)\\
+1,\,1 & $S_{\{3\}}$ & 2 (exact) & 3,\,3 & $S_{\{2\}}$ & 1.7914\\
+\bottomrule
+\end{tabular}
+\end{center}
+So the limit value is $2.671035$.
+\end{proof}
+
+By Lemma~\ref{blow}, the blow-up with $L=458$ already gives more than $8/3$ for every pair.
+
+\begin{proposition}\label{three}
+Uniform lotteries on $3$-lists cannot guarantee less than $5/2$.
+\end{proposition}
+\begin{proof}
+Take the four cyclic orders of Theorem~\ref{general} with $K=3$, so $q(g,g+j)=1-\frac j4$ and $\tp(\{g\})=\frac14$. It is enough to find $S\ge\frac94$ for each vector $(k_0,k_1,k_2,k_3)$, up to rotation. For $(3,0,0,0)$, $(2,1,0,0)$, $(2,0,1,0)$ use $S_{\{3\}}=3$, $\frac83$, $\frac73$. For $(2,0,0,1)$ use $S_{\{2\}}=\frac43\bigl(2\cdot\frac12+\frac34\bigr)=\frac73$. For $(1,1,1,0)$ use $S_0=1+\frac34+\frac12=\frac94$.
+\end{proof}
+
+\begin{proposition}\label{small}
+Uniform lotteries on $K$-lists cannot guarantee less than the following numbers:
+\[\tfrac{3020101}{1206069}=2.50408\ldots\ (K=3),\quad \tfrac{705304}{294697}=2.39331\ldots\ (K=4),\]
+\[\tfrac{1617059}{697067}=2.31980\ldots\ (K=5),\quad \tfrac{139339}{60661}=2.29701\ldots\ (K=6).\]
+\end{proposition}
+\begin{proof}
+These are the limit values of the weighted elections in Table~\ref{cert}. The proof is a finite computation in exact fractions over all vectors $(k_g)$: $56$, $35$, $126$ and $210$ of them. It is done by the program \texttt{anc/check.py}.
+\end{proof}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{cl}
+\toprule
+$K$ & order of the groups\,:\,weight (not normalised)\\\midrule
+3 & 021435:70164,\ 045321:125790,\ 104523:175980,\ 145023:79013,\ 214530:46777,\ 245103:233881,\\
+  & 251034:21112,\ 450213:59622,\ 450231:14538,\ 451032:8268,\ 502134:164855\\
+4 & 0123:51571,\ 0213:250725,\ 1023:37371,\ 2103:249727,\ 3102:410607\\
+5 & 12430:288736,\ 14230:14197,\ 24130:211264,\ 34120:397555,\ 41203:88248\\
+6 & 04321:96591,\ 10432:211101,\ 14302:182289,\ 23041:190154,\ 24301:179256,\ 30421:79077,\\
+  & 43021:61532\\
+\bottomrule
+\end{tabular}
+\caption{The elections used in Proposition \ref{small}.}\label{cert}
+\end{table}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{lcccccl}
+\toprule
+& & \multicolumn{4}{c}{lower bounds} & \\\cmidrule(lr){3-6}
+lottery & $K$ & stated earlier & Prop.\ \ref{cycle} & Thm.\ \ref{general} & best here & upper bound\\\midrule
+any probabilities & 2 & $7/3$ \cite{SS} & 2.5 & -- & 2.5935 & $3-\varepsilon^*$ \cite{SS}\\
+uniform & 2 & $7/3$ \cite{JP} & 2.5 & 2.6666 & 2.6710 & 3\\
+uniform & 3 & 2.1126 \cite{CR} & 2.3333 & 2.4166 & 2.5040 & 3\\
+uniform & 4 & 2.1126 \cite{CR} & 2.25 & 2.35 & 2.3933 & 3\\
+uniform & 5 & 2.1126 \cite{CR} & 2.2 & 2.2666 & 2.3198 & 3\\
+uniform & 6 & 2.1126 \cite{CR} & 2.1666 & 2.2380 & 2.2970 & 3\\
+\bottomrule
+\end{tabular}
+\caption{Bounds on the best distortion, lower bounds rounded down. ``Stated earlier'' is the best bound I found stated in the papers cited. The upper bound $3$ comes from a single candidate \cite{GHS}. For uniform lists, distortion below $3$ is known for $K=164$ \cite{JP}.}\label{tab}
+\end{table}
+
+\paragraph{Formal proof.} Theorem~\ref{main} and the part of Lemma~\ref{met} that it uses are also proved in Lean~4 with Mathlib (\texttt{anc/lean}). The formal statement includes the bound $2.5935$. The results of Section~\ref{uniform} are not formalized.
+
+\paragraph{The program.} The file \texttt{anc/check.py} uses integers and fractions only. It tests Lemma~\ref{met} on random small elections and recomputes the finite examples of Section~2 from the rankings. It also recomputes the limit values above, and compares Lemma~\ref{blow} with full computations on small blow-ups. Only Proposition~\ref{small} and the two finite examples with $t=5/12$ depend on it.
+
+\section{What stays open}
+
+\begin{itemize}
+\item The best constant for lotteries on at most two candidates is between $D^*$ and $3-\varepsilon^*$. I do not know whether $D^*$ is optimal, even among blow-ups of weighted elections.
+\item Cai et al.\ \cite{CGRW} conjecture that uniform pairs can guarantee less than $3$. These results do not decide this. If they can, the constant is at least $2.671035$.
+\item The numbers in Propositions~\ref{pairs} and \ref{small} come from particular elections found by computer search. Nothing here shows that they are optimal.
+\item Theorem~\ref{general} is larger than the general bound $2.1126$ of \cite{CR} only for $K\le12$. It tends to $2$ for large $K$.
+\end{itemize}
+
+\paragraph{Acknowledgement.} I used Claude (Anthropic) extensively for the proofs, the programs and the writing.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{ABEPS} E. Anshelevich, O. Bhardwaj, E. Elkind, J. Postl, P. Skowron. Approximating optimal social choice under metric preferences. \emph{Artificial Intelligence} 264 (2018), 27--51.
+\bibitem{CFHRWY} Z. Cai, F. Frank, J. Hastings, P. Ramakrishnan, K. Wang, Q. Ye. Stable voting rules on the edge of optimal metric distortion. arXiv:2609.08259, 2026.
+\bibitem{CGRW} Z. Cai, D. D. Gao, P. Ramakrishnan, K. Wang. Distortion of metric voting with bounded randomness. EC 2026. arXiv:2602.08871.
+\bibitem{CR} M. Charikar, P. Ramakrishnan. Metric distortion bounds for randomized social choice. SODA 2022. arXiv:2111.03694.
+\bibitem{GHS} V. Gkatzelis, D. Halpern, N. Shah. Resolving the optimal metric distortion conjecture. FOCS 2020. arXiv:2004.07447.
+\bibitem{JP} J. Jia, B. Peng. Robust lottery compression for metric voting: a transfer principle for bounded randomness. arXiv:2608.26854, 2026.
+\bibitem{LQWX} Y. Lin, S. Qin, K. Wang, L. Xia. Winning in the limit: average-case committee selection with many candidates. arXiv:2602.04815, 2026.
+\bibitem{P} J. Peters. Two observations on metric distortion and Condorcet winning sets. arXiv:2606.14144, 2026.
+\bibitem{SS} M. Seddighin, S. Seddighin. Beating metric distortion 3 by randomizing over two candidates. arXiv:2611.39974, 2026.
+\end{thebibliography}
+\end{document}
